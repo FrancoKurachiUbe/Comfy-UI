@@ -1,0 +1,1331 @@
+{
+  "id": "d035217c-8701-4467-a10d-444389be6377",
+  "revision": 0,
+  "last_node_id": 35,
+  "last_link_id": 42,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CLIPLoader",
+      "pos": [
+        508.6444090360899,
+        15.571009495805129
+      ],
+      "size": [
+        338.9699716186524,
+        118.84000701904299
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_3_4b.safetensors",
+        "flux2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen_3_4b.safetensors",
+        "type": "flux2",
+        "device": "default"
+      }
+    },
+    {
+      "id": 2,
+      "type": "VAELoader",
+      "pos": [
+        962.6659999999998,
+        633.2832000000002
+      ],
+      "size": [
+        334.12993469238285,
+        66.83999114990236
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [
+        527.0207451854831,
+        320.14156503201906
+      ],
+      "size": [
+        368.5399005126954,
+        88
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 41
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            10,
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "Painterly digital illustration of a muscular red-haired bearded Norse warrior in a mustard-yellow tunic and leather bracers drinking deeply from a large horn bound with riveted metal bands inside a grand timber and stone mead hall, dark ale dripping from his beard and the horn tip, warm glowing hearth fire with rising smoke in the center, several bearded Norse men seated on wooden benches along the walls watching and conversing, moody atmospheric lighting, rich brushwork, expressive character art"
+      ],
+      "widgets_values_named": {
+        "text": "Painterly digital illustration of a muscular red-haired bearded Norse warrior in a mustard-yellow tunic and leather bracers drinking deeply from a large horn bound with riveted metal bands inside a grand timber and stone mead hall, dark ale dripping from his beard and the horn tip, warm glowing hearth fire with rising smoke in the center, several bearded Norse men seated on wooden benches along the walls watching and conversing, moody atmospheric lighting, rich brushwork, expressive character art"
+      }
+    },
+    {
+      "id": 4,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        566.7812025774997,
+        476.99477815000034
+      ],
+      "size": [
+        312.34557739257815,
+        89.65998260498048
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      }
+    },
+    {
+      "id": 5,
+      "type": "EmptySD3LatentImage",
+      "pos": [
+        654.6333959999998,
+        650.8643790000004
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            34
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [
+        1920,
+        1088,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1920,
+        "height": 1088,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 6,
+      "type": "KSampler",
+      "pos": [
+        966.0583181249995,
+        316.07806999999997
+      ],
+      "size": [
+        308.15234375,
+        262
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 9
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 10
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 4
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 34
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        766236848566055,
+        "randomize",
+        4,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 766236848566055,
+        "control_after_generate": "randomize",
+        "steps": 4,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 7,
+      "type": "VAEDecode",
+      "pos": [
+        1342.2441960937495,
+        322.3737000000001
+      ],
+      "size": [
+        169.8580078125,
+        46
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 6
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": 10,
+      "type": "UnetLoaderGGUF",
+      "pos": [
+        613.1925440199991,
+        185.3689005300001
+      ],
+      "size": [
+        315.97997161865237,
+        85.99998001098633
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UnetLoaderGGUF"
+      },
+      "widgets_values": [
+        "flux-2-klein-4b-Q4_K_M.gguf"
+      ],
+      "widgets_values_named": {
+        "unet_name": "flux-2-klein-4b-Q4_K_M.gguf"
+      }
+    },
+    {
+      "id": 14,
+      "type": "SaveImageAdvanced",
+      "pos": [
+        1630.907661871376,
+        64.64427117679918
+      ],
+      "size": [
+        709.7482995346417,
+        929.0337704538952
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {},
+      "widgets_values": [
+        "Escena",
+        "png",
+        "8-bit",
+        "sRGB",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Escena",
+        "format": "png",
+        "format.bit_depth": "8-bit",
+        "format.input_color_space": "sRGB",
+        "format.channels": "auto"
+      }
+    },
+    {
+      "id": 33,
+      "type": "96e10b6c-7c43-4948-874c-c25f6e9ecf5b",
+      "pos": [
+        105.04104486496215,
+        193.17486572823185
+      ],
+      "size": [
+        294.1209662686067,
+        166.39068076164534
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "properties": {
+        "previewExposures": []
+      },
+      "widgets_values": [
+        599252795039419
+      ],
+      "widgets_values_named": {
+        "seed": 599252795039419
+      }
+    },
+    {
+      "id": 35,
+      "type": "StringConcatenate",
+      "pos": [
+        1172.2371497029847,
+        827.6005886966443
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "Guardado de IMAGENES\nD:\\Comfy-Desktop\\ComfyUI-Shared\\output",
+        "Archivo TXT\nD:\\Comfy-Desktop\\ComfyUI-Installs\\Prueba\\ComfyUI\\input",
+        ""
+      ],
+      "widgets_values_named": {
+        "string_a": "Guardado de IMAGENES\nD:\\Comfy-Desktop\\ComfyUI-Shared\\output",
+        "string_b": "Archivo TXT\nD:\\Comfy-Desktop\\ComfyUI-Installs\\Prueba\\ComfyUI\\input",
+        "delimiter": ""
+      }
+    }
+  ],
+  "links": [
+    [
+      2,
+      1,
+      0,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      4,
+      0,
+      6,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      0,
+      "LATENT"
+    ],
+    [
+      7,
+      2,
+      0,
+      7,
+      1,
+      "VAE"
+    ],
+    [
+      9,
+      10,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      10,
+      3,
+      0,
+      6,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      11,
+      3,
+      0,
+      4,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      34,
+      5,
+      0,
+      6,
+      3,
+      "LATENT"
+    ],
+    [
+      41,
+      33,
+      0,
+      3,
+      1,
+      "STRING"
+    ],
+    [
+      15,
+      7,
+      0,
+      14,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "fc410678-4aca-4e95-9c1b-a6b3efff181e",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 35,
+          "lastLinkId": 42,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "New Subgraph",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -164.54414964348382,
+            121.44852864797184,
+            128,
+            88
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            490.28533457892803,
+            131.44852864797184,
+            128,
+            68
+          ]
+        },
+        "inputs": [
+          {
+            "id": "4ce54019-f693-4454-825a-bce2c8655676",
+            "name": "string_a",
+            "type": "STRING",
+            "linkIds": [
+              29
+            ],
+            "localized_name": "cadena_a",
+            "pos": [
+              51,
+              24
+            ]
+          },
+          {
+            "id": "bf4039fc-9e89-4657-94e0-15dc58570d64",
+            "name": "string_b",
+            "type": "STRING",
+            "linkIds": [
+              30
+            ],
+            "localized_name": "cadena_b",
+            "pos": [
+              51,
+              44
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "3afecce2-e400-4f49-a078-baa5ad154c70",
+            "name": "STRING",
+            "type": "STRING",
+            "linkIds": [
+              33
+            ],
+            "localized_name": "CADENA",
+            "pos": [
+              24,
+              24
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 17,
+            "type": "StringConcatenate",
+            "pos": [
+              23.45585035651618,
+              68.8320356670149
+            ],
+            "size": [
+              406.82948422241185,
+              223.23298596191387
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "cadena_a",
+                "name": "string_a",
+                "type": "STRING",
+                "widget": {
+                  "name": "string_a"
+                },
+                "link": 29
+              },
+              {
+                "localized_name": "cadena_b",
+                "name": "string_b",
+                "type": "STRING",
+                "widget": {
+                  "name": "string_b"
+                },
+                "link": 30
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CADENA",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  33
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "StringConcatenate"
+            },
+            "widgets_values": [
+              "",
+              "A silent young Norse god with a strong clean-shaven jaw, dark shoulder-length hair, a mail shirt, a wolf-fur cloak, and one thick patched leather boot stands in the smoke of a ruined plain on the left third of the frame, jaw tense, narrowed eyes fixed beyond the right edge, medium close-up from a low angle, wolf-fur cloak lifting in the wind, hands out of frame. Backlit by distant orange fire with rim light on his shoulders, a single crimson ember floating beside his face as the bright accent. Norse battlefield, the upper third of the frame open smoky sky.",
+              ", "
+            ],
+            "widgets_values_named": {
+              "string_a": "",
+              "string_b": "A silent young Norse god with a strong clean-shaven jaw, dark shoulder-length hair, a mail shirt, a wolf-fur cloak, and one thick patched leather boot stands in the smoke of a ruined plain on the left third of the frame, jaw tense, narrowed eyes fixed beyond the right edge, medium close-up from a low angle, wolf-fur cloak lifting in the wind, hands out of frame. Backlit by distant orange fire with rim light on his shoulders, a single crimson ember floating beside his face as the bright accent. Norse battlefield, the upper third of the frame open smoky sky.",
+              "delimiter": ", "
+            }
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 29,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 17,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 30,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 17,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 33,
+            "origin_id": 17,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "extra": {}
+      },
+      {
+        "id": "8390c52b-d042-4d42-a797-23c51ee0e181",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 35,
+          "lastLinkId": 42,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "New Subgraph",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -40.683118469777895,
+            179.44852864797184,
+            128,
+            88
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            417.3168815302221,
+            189.44852864797184,
+            128,
+            68
+          ]
+        },
+        "inputs": [
+          {
+            "id": "98931315-b431-48c2-bc75-60088d20f489",
+            "name": "string_a",
+            "type": "STRING",
+            "linkIds": [
+              35
+            ],
+            "localized_name": "cadena_a",
+            "pos": [
+              63.316881530222105,
+              203.44852864797184
+            ]
+          },
+          {
+            "id": "2cd19f1d-5bad-41c6-a513-81727e85f8e2",
+            "name": "string_b",
+            "type": "STRING",
+            "linkIds": [
+              36
+            ],
+            "localized_name": "cadena_b",
+            "pos": [
+              63.316881530222105,
+              223.44852864797184
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "789bb836-770d-4745-a79a-5ac5711b076d",
+            "name": "STRING",
+            "type": "STRING",
+            "linkIds": [
+              37
+            ],
+            "localized_name": "CADENA",
+            "pos": [
+              441.3168815302221,
+              213.44852864797184
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 31,
+            "type": "fc410678-4aca-4e95-9c1b-a6b3efff181e",
+            "pos": [
+              147.3168815302221,
+              167.44852864797184
+            ],
+            "size": [
+              210,
+              142
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "cadena_a",
+                "name": "string_a",
+                "type": "STRING",
+                "widget": {
+                  "name": "string_a"
+                },
+                "link": 35
+              },
+              {
+                "localized_name": "cadena_b",
+                "name": "string_b",
+                "type": "STRING",
+                "widget": {
+                  "name": "string_b"
+                },
+                "link": 36
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CADENA",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  37
+                ]
+              }
+            ],
+            "properties": {
+              "previewExposures": []
+            },
+            "widgets_values": [
+              "",
+              "A silent young Norse god with a strong clean-shaven jaw, dark shoulder-length hair, a mail shirt, a wolf-fur cloak, and one thick patched leather boot stands in the smoke of a ruined plain on the left third of the frame, jaw tense, narrowed eyes fixed beyond the right edge, medium close-up from a low angle, wolf-fur cloak lifting in the wind, hands out of frame. Backlit by distant orange fire with rim light on his shoulders, a single crimson ember floating beside his face as the bright accent. Norse battlefield, the upper third of the frame open smoky sky."
+            ],
+            "widgets_values_named": {
+              "string_a": "",
+              "string_b": "A silent young Norse god with a strong clean-shaven jaw, dark shoulder-length hair, a mail shirt, a wolf-fur cloak, and one thick patched leather boot stands in the smoke of a ruined plain on the left third of the frame, jaw tense, narrowed eyes fixed beyond the right edge, medium close-up from a low angle, wolf-fur cloak lifting in the wind, hands out of frame. Backlit by distant orange fire with rim light on his shoulders, a single crimson ember floating beside his face as the bright accent. Norse battlefield, the upper third of the frame open smoky sky."
+            }
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 35,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 31,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 36,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 31,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 37,
+            "origin_id": 31,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "extra": {}
+      },
+      {
+        "id": "96e10b6c-7c43-4948-874c-c25f6e9ecf5b",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 35,
+          "lastLinkId": 42,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "New Subgraph",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -829.7816379525865,
+            326.96966792823184,
+            128,
+            68
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            439.9665582825106,
+            316.96966792823184,
+            128,
+            68
+          ]
+        },
+        "inputs": [
+          {
+            "id": "7f6b16f4-83a6-4685-b232-1374e933a8f7",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              42
+            ],
+            "pos": [
+              -725.7816379525865,
+              350.96966792823184
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "edc52b41-fc21-478d-a6fc-82287ddfb10b",
+            "name": "STRING",
+            "type": "STRING",
+            "linkIds": [
+              40
+            ],
+            "localized_name": "CADENA",
+            "pos": [
+              463.9665582825106,
+              340.96966792823184
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 23,
+            "type": "WASLoadTextLine",
+            "pos": [
+              -274.0464744237662,
+              183.05517846378854
+            ],
+            "size": [
+              417.2525301846589,
+              511.80647416548265
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "widget": {
+                  "name": "index"
+                },
+                "link": 25
+              },
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 42
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "line",
+                "name": "line",
+                "type": "STRING",
+                "links": []
+              },
+              {
+                "localized_name": "lines",
+                "name": "lines",
+                "type": "ARRAY",
+                "links": null
+              },
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "links": [
+                  39
+                ]
+              },
+              {
+                "localized_name": "line_count",
+                "name": "line_count",
+                "type": "INT",
+                "links": null
+              },
+              {
+                "localized_name": "resolved_index",
+                "name": "resolved_index",
+                "type": "INT",
+                "links": null
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "WASLoadTextLine",
+              "was_panel_heights": {
+                "was_load_text_line_ui": 206
+              }
+            },
+            "widgets_values": [
+              "Escenas.txt [input-3]",
+              "index",
+              0,
+              "wrap",
+              true,
+              572977804224188,
+              "randomize"
+            ],
+            "widgets_values_named": {
+              "file": "Escenas.txt [input-3]",
+              "mode": "index",
+              "index": 0,
+              "out_of_range": "wrap",
+              "skip_comment_lines": true,
+              "seed": 572977804224188,
+              "control_after_generate": "randomize"
+            }
+          },
+          {
+            "id": 25,
+            "type": "PreviewAny",
+            "pos": [
+              -269.7364208874677,
+              -263.70547700423145
+            ],
+            "size": [
+              210,
+              122
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "fuente",
+                "name": "source",
+                "type": "*",
+                "link": 26
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CADENA",
+                "name": "STRING",
+                "type": "STRING",
+                "links": null
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "PreviewAny"
+            },
+            "widgets_values": [],
+            "widgets_values_named": {}
+          },
+          {
+            "id": 28,
+            "type": "WASToBoolean",
+            "pos": [
+              -917.3925493131184,
+              49.80345052395984
+            ],
+            "size": [
+              270,
+              126
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "boolean",
+                "name": "boolean",
+                "type": "BOOLEAN",
+                "links": null
+              },
+              {
+                "localized_name": "int",
+                "name": "int",
+                "type": "INT",
+                "links": [
+                  27
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "WASToBoolean"
+            },
+            "widgets_values": [
+              "0",
+              false,
+              false
+            ],
+            "widgets_values_named": {
+              "value": "0",
+              "unreadable": false,
+              "invert": false
+            }
+          },
+          {
+            "id": 24,
+            "type": "Number Counter",
+            "pos": [
+              -588.7068004042106,
+              53.44528794540628
+            ],
+            "size": [
+              270,
+              194
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "reset_bool",
+                "name": "reset_bool",
+                "shape": 7,
+                "type": "NUMBER,INT,FLOAT",
+                "link": 27
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "number",
+                "name": "number",
+                "type": "NUMBER",
+                "links": null
+              },
+              {
+                "localized_name": "float",
+                "name": "float",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "int",
+                "name": "int",
+                "type": "INT",
+                "links": [
+                  25,
+                  26
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "Number Counter"
+            },
+            "widgets_values": [
+              "integer",
+              "increment",
+              100,
+              200,
+              1
+            ],
+            "widgets_values_named": {
+              "number_type": "integer",
+              "mode": "increment",
+              "start": 100,
+              "stop": 200,
+              "step": 1
+            }
+          },
+          {
+            "id": 16,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              -270.51845269435756,
+              -82.47444305210712
+            ],
+            "size": [
+              399.9999123291017,
+              198.53587639770512
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "CADENA",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  38
+                ]
+              }
+            ],
+            "title": "Prompt Maestro",
+            "properties": {
+              "Node name for S&R": "PrimitiveStringMultiline"
+            },
+            "widgets_values": [
+              "Semi-realistic historical-epic digital painting, rich visible brushwork, matte finish, aged painted texture with subtle fine grain and soft vignette. Directional chiaroscuro lighting with clear shadow areas, three compositional depth layers, soft atmospheric haze or dust in the background, single clear focal point with higher detail on the main subject and softer edges. Palette dominated by warm earth tones, ochre, and aged gold, balanced with deep shadows and subtle accents of muted crimson or deep midnight blue, medium-low saturation, high light-and-shadow contrast. Authentic period costumes, weathered stone and metal textures, no text, no letters, no watermarks."
+            ],
+            "widgets_values_named": {
+              "value": "Semi-realistic historical-epic digital painting, rich visible brushwork, matte finish, aged painted texture with subtle fine grain and soft vignette. Directional chiaroscuro lighting with clear shadow areas, three compositional depth layers, soft atmospheric haze or dust in the background, single clear focal point with higher detail on the main subject and softer edges. Palette dominated by warm earth tones, ochre, and aged gold, balanced with deep shadows and subtle accents of muted crimson or deep midnight blue, medium-low saturation, high light-and-shadow contrast. Authentic period costumes, weathered stone and metal textures, no text, no letters, no watermarks."
+            }
+          },
+          {
+            "id": 32,
+            "type": "8390c52b-d042-4d42-a797-23c51ee0e181",
+            "pos": [
+              224.6636102067706,
+              31.9955971941871
+            ],
+            "size": [
+              210,
+              142
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "cadena_a",
+                "name": "string_a",
+                "type": "STRING",
+                "widget": {
+                  "name": "string_a"
+                },
+                "link": 38
+              },
+              {
+                "localized_name": "cadena_b",
+                "name": "string_b",
+                "type": "STRING",
+                "widget": {
+                  "name": "string_b"
+                },
+                "link": 39
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CADENA",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  40
+                ]
+              }
+            ],
+            "properties": {
+              "previewExposures": []
+            },
+            "widgets_values": [
+              "",
+              "A silent young Norse god with a strong clean-shaven jaw, dark shoulder-length hair, a mail shirt, a wolf-fur cloak, and one thick patched leather boot stands in the smoke of a ruined plain on the left third of the frame, jaw tense, narrowed eyes fixed beyond the right edge, medium close-up from a low angle, wolf-fur cloak lifting in the wind, hands out of frame. Backlit by distant orange fire with rim light on his shoulders, a single crimson ember floating beside his face as the bright accent. Norse battlefield, the upper third of the frame open smoky sky."
+            ],
+            "widgets_values_named": {
+              "string_a": "",
+              "string_b": "A silent young Norse god with a strong clean-shaven jaw, dark shoulder-length hair, a mail shirt, a wolf-fur cloak, and one thick patched leather boot stands in the smoke of a ruined plain on the left third of the frame, jaw tense, narrowed eyes fixed beyond the right edge, medium close-up from a low angle, wolf-fur cloak lifting in the wind, hands out of frame. Backlit by distant orange fire with rim light on his shoulders, a single crimson ember floating beside his face as the bright accent. Norse battlefield, the upper third of the frame open smoky sky."
+            }
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 25,
+            "origin_id": 24,
+            "origin_slot": 2,
+            "target_id": 23,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 26,
+            "origin_id": 24,
+            "origin_slot": 2,
+            "target_id": 25,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 27,
+            "origin_id": 28,
+            "origin_slot": 1,
+            "target_id": 24,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 38,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": 32,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 39,
+            "origin_id": 23,
+            "origin_slot": 2,
+            "target_id": 32,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 40,
+            "origin_id": 32,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 42,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 23,
+            "target_slot": 1,
+            "type": "INT"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5131581182307068,
+      "offset": [
+        58.64955535149604,
+        165.5594684990527
+      ]
+    },
+    "frontendVersion": "1.59.19"
+  },
+  "version": 0.4
+}
