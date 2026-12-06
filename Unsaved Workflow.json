@@ -1,8 +1,8 @@
 {
   "id": "d035217c-8701-4467-a10d-444389be6377",
   "revision": 0,
-  "last_node_id": 35,
-  "last_link_id": 42,
+  "last_node_id": 38,
+  "last_link_id": 51,
   "nodes": [
     {
       "id": 1,
@@ -246,7 +246,7 @@
         "Node name for S&R": "KSampler"
       },
       "widgets_values": [
-        766236848566055,
+        474429243610813,
         "randomize",
         4,
         1,
@@ -255,7 +255,7 @@
         1
       ],
       "widgets_values_named": {
-        "seed": 766236848566055,
+        "seed": 474429243610813,
         "control_after_generate": "randomize",
         "steps": 4,
         "cfg": 1,
@@ -409,10 +409,10 @@
         "previewExposures": []
       },
       "widgets_values": [
-        599252795039419
+        800989460546285
       ],
       "widgets_values_named": {
-        "seed": 599252795039419
+        "seed": 800989460546285
       }
     },
     {
@@ -542,8 +542,8 @@
         "version": 1,
         "state": {
           "lastGroupId": 0,
-          "lastNodeId": 35,
-          "lastLinkId": 42,
+          "lastNodeId": 38,
+          "lastLinkId": 51,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -705,8 +705,8 @@
         "version": 1,
         "state": {
           "lastGroupId": 0,
-          "lastNodeId": 35,
-          "lastLinkId": 42,
+          "lastNodeId": 38,
+          "lastLinkId": 51,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -866,8 +866,8 @@
         "version": 1,
         "state": {
           "lastGroupId": 0,
-          "lastNodeId": 35,
-          "lastLinkId": 42,
+          "lastNodeId": 38,
+          "lastLinkId": 51,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -934,7 +934,7 @@
               511.80647416548265
             ],
             "flags": {},
-            "order": 4,
+            "order": 5,
             "mode": 0,
             "inputs": [
               {
@@ -974,7 +974,7 @@
                 "name": "text",
                 "type": "STRING",
                 "links": [
-                  39
+                  51
                 ]
               },
               {
@@ -1027,7 +1027,7 @@
               122
             ],
             "flags": {},
-            "order": 3,
+            "order": 4,
             "mode": 0,
             "inputs": [
               {
@@ -1078,7 +1078,7 @@
                 "name": "int",
                 "type": "INT",
                 "links": [
-                  27
+                  44
                 ]
               }
             ],
@@ -1086,12 +1086,12 @@
               "Node name for S&R": "WASToBoolean"
             },
             "widgets_values": [
-              "0",
+              "1",
               false,
               false
             ],
             "widgets_values_named": {
-              "value": "0",
+              "value": "1",
               "unreadable": false,
               "invert": false
             }
@@ -1116,7 +1116,7 @@
                 "name": "reset_bool",
                 "shape": 7,
                 "type": "NUMBER,INT,FLOAT",
-                "link": 27
+                "link": 44
               }
             ],
             "outputs": [
@@ -1148,14 +1148,14 @@
             "widgets_values": [
               "integer",
               "increment",
-              100,
+              -1,
               200,
               1
             ],
             "widgets_values_named": {
               "number_type": "integer",
               "mode": "increment",
-              "start": 100,
+              "start": -1,
               "stop": 200,
               "step": 1
             }
@@ -1208,7 +1208,7 @@
               142
             ],
             "flags": {},
-            "order": 5,
+            "order": 3,
             "mode": 0,
             "inputs": [
               {
@@ -1227,7 +1227,7 @@
                 "widget": {
                   "name": "string_b"
                 },
-                "link": 39
+                "link": 51
               }
             ],
             "outputs": [
@@ -1245,11 +1245,11 @@
             },
             "widgets_values": [
               "",
-              "A silent young Norse god with a strong clean-shaven jaw, dark shoulder-length hair, a mail shirt, a wolf-fur cloak, and one thick patched leather boot stands in the smoke of a ruined plain on the left third of the frame, jaw tense, narrowed eyes fixed beyond the right edge, medium close-up from a low angle, wolf-fur cloak lifting in the wind, hands out of frame. Backlit by distant orange fire with rim light on his shoulders, a single crimson ember floating beside his face as the bright accent. Norse battlefield, the upper third of the frame open smoky sky."
+              ""
             ],
             "widgets_values_named": {
               "string_a": "",
-              "string_b": "A silent young Norse god with a strong clean-shaven jaw, dark shoulder-length hair, a mail shirt, a wolf-fur cloak, and one thick patched leather boot stands in the smoke of a ruined plain on the left third of the frame, jaw tense, narrowed eyes fixed beyond the right edge, medium close-up from a low angle, wolf-fur cloak lifting in the wind, hands out of frame. Backlit by distant orange fire with rim light on his shoulders, a single crimson ember floating beside his face as the bright accent. Norse battlefield, the upper third of the frame open smoky sky."
+              "string_b": ""
             }
           }
         ],
@@ -1272,27 +1272,11 @@
             "type": "INT"
           },
           {
-            "id": 27,
-            "origin_id": 28,
-            "origin_slot": 1,
-            "target_id": 24,
-            "target_slot": 0,
-            "type": "INT"
-          },
-          {
             "id": 38,
             "origin_id": 16,
             "origin_slot": 0,
             "target_id": 32,
             "target_slot": 0,
-            "type": "STRING"
-          },
-          {
-            "id": 39,
-            "origin_id": 23,
-            "origin_slot": 2,
-            "target_id": 32,
-            "target_slot": 1,
             "type": "STRING"
           },
           {
@@ -1310,6 +1294,22 @@
             "target_id": 23,
             "target_slot": 1,
             "type": "INT"
+          },
+          {
+            "id": 44,
+            "origin_id": 28,
+            "origin_slot": 1,
+            "target_id": 24,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 51,
+            "origin_id": 23,
+            "origin_slot": 2,
+            "target_id": 32,
+            "target_slot": 1,
+            "type": "STRING"
           }
         ],
         "extra": {}
@@ -1318,14 +1318,14 @@
   },
   "config": {},
   "extra": {
+    "frontendVersion": "1.59.19",
     "ds": {
-      "scale": 0.5131581182307068,
+      "scale": 0.6760132567950712,
       "offset": [
-        58.64955535149604,
-        165.5594684990527
+        1086.3470647384481,
+        446.4436324732215
       ]
-    },
-    "frontendVersion": "1.59.19"
+    }
   },
   "version": 0.4
 }
